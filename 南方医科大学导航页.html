@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>南方医科大学 · 官方站点导航</title>
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --card-bg: #ffffff;
+    --primary: #1a5276;
+    --accent: #2980b9;
+    --soft-accent: #d4e6f1;
+    --text: #2c3e50;
+    --muted: #7f8c8d;
+    --border: #e8ecf1;
+    --shadow: 0 2px 12px rgba(0,0,0,0.06);
+    --hover-shadow: 0 6px 24px rgba(26,82,118,0.13);
+    --radius: 14px;
+    --radius-sm: 10px;
+    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ===== 顶部横幅 ===== */
+  .hero {
+    background: linear-gradient(135deg, #0d3b5e 0%, #1a5276 40%, #2471a3 100%);
+    padding: 48px 32px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 80%, rgba(255,255,255,0.04) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(255,255,255,0.03) 0%, transparent 50%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #b8d8f0;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    padding: 5px 18px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.04em;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 span {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: #a9cce3;
+    margin-top: 6px;
+    letter-spacing: 0.06em;
+  }
+  .hero-underline {
+    width: 56px;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin: 18px auto 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== 主体容器 ===== */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+  }
+
+  /* ===== 板块标题 ===== */
+  .section {
+    margin-bottom: 44px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .section-icon-school   { background: #d4e6f1; }
+  .section-icon-academy  { background: #d5f5e3; }
+  .section-icon-admin    { background: #fdebd0; }
+  .section-icon-admit    { background: #e8daef; }
+  .section-icon-support  { background: #f2f3f4; }
+  .section-icon-service  { background: #d6eaf8; }
+
+  .section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+  .section-sub {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-left: auto;
+  }
+
+  /* ===== 卡片网格 ===== */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  /* ===== 卡片 ===== */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 10%; bottom: 10%; width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: transparent;
+    transition: background var(--transition);
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+    border-color: #c0d4e5;
+  }
+  .card:hover::before {
+    background: var(--accent);
+  }
+  .card-emoji {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    background: var(--soft-accent);
+  }
+  .card-info {
+    min-width: 0;
+  }
+  .card-label {
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-domain {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-arrow {
+    margin-left: auto;
+    color: #b0b8c1;
+    font-size: 0.85rem;
+    transition: all var(--transition);
+    flex-shrink: 0;
+  }
+  .card:hover .card-arrow {
+    color: var(--accent);
+    transform: translateX(3px);
+  }
+
+  /* 高亮卡片（重点关注） */
+  .card.highlight {
+    border-color: #aed6f1;
+    background: #f5fafe;
+  }
+  .card.highlight::before {
+    background: var(--accent);
+  }
+
+  /* ===== 页脚 ===== */
+  .footer {
+    text-align: center;
+    padding: 32px 24px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    border-top: 1px solid var(--border);
+  }
+  .footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.6rem; }
+    .hero { padding: 32px 20px 28px; }
+    .container { padding: 24px 16px 40px; }
+    .card-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部横幅 ===== -->
+<header class="hero">
+  <div class="hero-badge">SOUTHERN MEDICAL UNIVERSITY</div>
+  <h1>南方医科大学<span>官方站点导航</span></h1>
+  <div class="hero-underline"></div>
+</header>
+
+<div class="container">
+
+  <!-- ================================ -->
+  <!-- 板块一：学校主站与门户           -->
+  <!-- ================================ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon section-icon-school">🏫</div>
+      <div class="section-title">学校主站与门户</div>
+    </div>
+    <div class="card-grid">
+      <a class="card highlight" href="https://www.smu.edu.cn" target="_blank">
+        <div class="card-emoji">🏠</div>
+        <div class="card-info">
+          <div class="card-label">学校主页</div>
+          <div class="card-domain">www.smu.edu.cn</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://portal.smu.edu.cn" target="_blank">
+        <div class="card-emoji">📋</div>
+        <div class="card-info">
+          <div class="card-label">信息门户</div>
+          <div class="card-domain">portal.smu.edu.cn</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://news.smu.edu.cn" target="_blank">
+        <div class="card-emoji">📰</div>
+        <div class="card-info">
+          <div class="card-label">新闻网</div>
+          <div class="card-domain">news.smu.edu.cn</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://mail.smu.edu.cn" target="_blank">
+        <div class="card-emoji">📧</div>
+        <div class="card-info">
+          <div class="card-label">学校邮箱</div>
+          <div class="card-domain">mail.smu.edu.cn</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================================ -->
+  <!-- 板块二：教学机构（学院/部）      -->
+  <!-- ================================ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon section-icon-academy">🎓</div>
+      <div class="section-title">教学机构</div>
+      <span class="section-sub">学院 & 部</span>
+    </div>
+    <div class="card-grid">
+      <a class="card highlight" href="http://portal.smu.edu.cn/jyyswjs/" target="_blank">
+        <div class="card-emoji">🔬</div>
+        <div class="card-info">
+          <div class="card-label">检验与生物技术学院</div>
+          <div class="card-domain">portal.smu.edu.cn/jyyswjs</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/jcyxy/" target="_blank">
+        <div class="card-emoji">🧬</div>
+        <div class="card-info">
+          <div class="card-label">基础医学院</div>
+          <div class="card-domain">portal.smu.edu.cn/jcyxy</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/zyyxy/" target="_blank">
+        <div class="card-emoji">🌿</div>
+        <div class="card-info">
+          <div class="card-label">中医药学院</div>
+          <div class="card-domain">portal.smu.edu.cn/zyyxy</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/swyxgcxy/" target="_blank">
+        <div class="card-emoji">⚙️</div>
+        <div class="card-info">
+          <div class="card-label">生物医学工程学院</div>
+          <div class="card-domain">portal.smu.edu.cn/swyxgcxy</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/yxy/" target="_blank">
+        <div class="card-emoji">💊</div>
+        <div class="card-info">
+          <div class="card-label">药学院</div>
+          <div class="card-domain">portal.smu.edu.cn/yxy</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/gwxy/" target="_blank">
+        <div class="card-emoji">📊</div>
+        <div class="card-info">
+          <div class="card-label">公共卫生学院</div>
+          <div class="card-domain">portal.smu.edu.cn/gwxy</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/hlxy/" target="_blank">
+        <div class="card-emoji">💉</div>
+        <div class="card-info">
+          <div class="card-label">护理学院</div>
+          <div class="card-domain">portal.smu.edu.cn/hlxy</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/wsglxy/" target="_blank">
+        <div class="card-emoji">📈</div>
+        <div class="card-info">
+          <div class="card-label">卫生管理学院</div>
+          <div class="card-domain">portal.smu.edu.cn/wsglxy</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/mks/" target="_blank">
+        <div class="card-emoji">📖</div>
+        <div class="card-info">
+          <div class="card-label">马克思主义学院</div>
+          <div class="card-domain">portal.smu.edu.cn/mks</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://cfs.fimmu.com/" target="_blank">
+        <div class="card-emoji">🌐</div>
+        <div class="card-info">
+          <div class="card-label">外国语学院</div>
+          <div class="card-domain">cfs.fimmu.com</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/fyxy/" target="_blank">
+        <div class="card-emoji">⚖️</div>
+        <div class="card-info">
+          <div class="card-label">法医学院</div>
+          <div class="card-domain">portal.smu.edu.cn/fyxy</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/tsjyb/" target="_blank">
+        <div class="card-emoji">📐</div>
+        <div class="card-info">
+          <div class="card-label">通识教育部</div>
+          <div class="card-domain">portal.smu.edu.cn/tsjyb</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://www.nfyy.com/" target="_blank">
+        <div class="card-emoji">🏥</div>
+        <div class="card-info">
+          <div class="card-label">第一临床医学院（南方医院）</div>
+          <div class="card-domain">www.nfyy.com</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://zjjw.fimmu.com/" target="_blank">
+        <div class="card-emoji">🏥</div>
+        <div class="card-info">
+          <div class="card-label">第二临床医学院（珠江医院）</div>
+          <div class="card-domain">zjjw.fimmu.com</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://www.zjyy.com.cn/zjyykf2016/" target="_blank">
+        <div class="card-emoji">🦿</div>
+        <div class="card-info">
+          <div class="card-label">康复医学院</div>
+          <div class="card-domain">www.zjyy.com.cn/zjyykf2016</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://www.nfyy.com/mzxy/" target="_blank">
+        <div class="card-emoji">😷</div>
+        <div class="card-info">
+          <div class="card-label">麻醉学院</div>
+          <div class="card-domain">www.nfyy.com/mzxy</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/smuce/" target="_blank">
+        <div class="card-emoji">📚</div>
+        <div class="card-info">
+          <div class="card-label">继续教育学院</div>
+          <div class="card-domain">portal.smu.edu.cn/smuce</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://istudy.smu.edu.cn/" target="_blank">
+        <div class="card-emoji">✈️</div>
+        <div class="card-info">
+          <div class="card-label">国际教育学院</div>
+          <div class="card-domain">istudy.smu.edu.cn</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card highlight" href="http://yjs.smu.edu.cn/" target="_blank">
+        <div class="card-emoji">🎓</div>
+        <div class="card-info">
+          <div class="card-label">研究生院</div>
+          <div class="card-domain">yjs.smu.edu.cn</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================================ -->
+  <!-- 板块三：教务 & 学工             -->
+  <!-- ================================ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon section-icon-admin">📝</div>
+      <div class="section-title">教务与学工</div>
+      <span class="section-sub">选课 / 成绩 / 学生事务</span>
+    </div>
+    <div class="card-grid">
+      <a class="card highlight" href="http://jxgl.smu.edu.cn/" target="_blank">
+        <div class="card-emoji">📖</div>
+        <div class="card-info">
+          <div class="card-label">教务处</div>
+          <div class="card-domain">jxgl.smu.edu.cn</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://zhjw.smu.edu.cn" target="_blank">
+        <div class="card-emoji">🖥️</div>
+        <div class="card-info">
+          <div class="card-label">教务管理系统（选课/成绩）</div>
+          <div class="card-domain">zhjw.smu.edu.cn</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/xsc/" target="_blank">
+        <div class="card-emoji">🧑‍🎓</div>
+        <div class="card-info">
+          <div class="card-label">学生处</div>
+          <div class="card-domain">portal.smu.edu.cn/xsc</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://tuanwei.smu.edu.cn/index.html" target="_blank">
+        <div class="card-emoji">🚩</div>
+        <div class="card-info">
+          <div class="card-label">团委</div>
+          <div class="card-domain">tuanwei.smu.edu.cn</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/ctd/" target="_blank">
+        <div class="card-emoji">📋</div>
+        <div class="card-info">
+          <div class="card-label">教学发展中心</div>
+          <div class="card-domain">portal.smu.edu.cn/ctd</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================================ -->
+  <!-- 板块四：招生 & 就业             -->
+  <!-- ================================ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon section-icon-admit">🎯</div>
+      <div class="section-title">招生与就业</div>
+      <span class="section-sub">本科 / 研究生 / 继教 / 就业</span>
+    </div>
+    <div class="card-grid">
+      <a class="card" href="http://portal.smu.edu.cn/bkzs/" target="_blank">
+        <div class="card-emoji">🎒</div>
+        <div class="card-info">
+          <div class="card-label">本科生招生网</div>
+          <div class="card-domain">portal.smu.edu.cn/bkzs</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card highlight" href="http://portal.smu.edu.cn/yzw/" target="_blank">
+        <div class="card-emoji">🧪</div>
+        <div class="card-info">
+          <div class="card-label">研究生招生网</div>
+          <div class="card-domain">portal.smu.edu.cn/yzw</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/wsglxygjxmbgs/" target="_blank">
+        <div class="card-emoji">🌍</div>
+        <div class="card-info">
+          <div class="card-label">国际项目招生</div>
+          <div class="card-domain">portal.smu.edu.cn/wsglxygjxmbgs</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://smuce.smu.edu.cn/cms/" target="_blank">
+        <div class="card-emoji">🔄</div>
+        <div class="card-info">
+          <div class="card-label">继续教育招生</div>
+          <div class="card-domain">smuce.smu.edu.cn/cms</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://fimmu.jobsys.cn/unijob/index.php/web/index/index" target="_blank">
+        <div class="card-emoji">💼</div>
+        <div class="card-info">
+          <div class="card-label">学生就业网</div>
+          <div class="card-domain">fimmu.jobsys.cn</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================================ -->
+  <!-- 板块五：图书馆 & 科研支持       -->
+  <!-- ================================ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon section-icon-support">📚</div>
+      <div class="section-title">图书馆与科研支持</div>
+    </div>
+    <div class="card-grid">
+      <a class="card highlight" href="http://lib.smu.edu.cn/" target="_blank">
+        <div class="card-emoji">📚</div>
+        <div class="card-info">
+          <div class="card-label">图书馆</div>
+          <div class="card-domain">lib.smu.edu.cn</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/kyy/" target="_blank">
+        <div class="card-emoji">🔍</div>
+        <div class="card-info">
+          <div class="card-label">科研院</div>
+          <div class="card-domain">portal.smu.edu.cn/kyy</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/zxsys/index.htm" target="_blank">
+        <div class="card-emoji">🧪</div>
+        <div class="card-info">
+          <div class="card-label">中心实验室</div>
+          <div class="card-domain">portal.smu.edu.cn/zxsys</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/sydwzx/" target="_blank">
+        <div class="card-emoji">🐁</div>
+        <div class="card-info">
+          <div class="card-label">实验动物管理中心</div>
+          <div class="card-domain">portal.smu.edu.cn/sydwzx</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://www.j-smu.com/" target="_blank">
+        <div class="card-emoji">📄</div>
+        <div class="card-info">
+          <div class="card-label">学报编辑部</div>
+          <div class="card-domain">www.j-smu.com</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ================================ -->
+  <!-- 板块六：管理与服务              -->
+  <!-- ================================ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon section-icon-service">⚙️</div>
+      <div class="section-title">管理与服务</div>
+    </div>
+    <div class="card-grid">
+      <a class="card" href="http://portal.smu.edu.cn/renshi/daohang/index.html" target="_blank">
+        <div class="card-emoji">👥</div>
+        <div class="card-info">
+          <div class="card-label">人事处</div>
+          <div class="card-domain">portal.smu.edu.cn/renshi</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/cwc/" target="_blank">
+        <div class="card-emoji">💰</div>
+        <div class="card-info">
+          <div class="card-label">财务处</div>
+          <div class="card-domain">portal.smu.edu.cn/cwc</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/wlzx/" target="_blank">
+        <div class="card-emoji">🌐</div>
+        <div class="card-info">
+          <div class="card-label">网络中心</div>
+          <div class="card-domain">portal.smu.edu.cn/wlzx</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="https://portal.smu.edu.cn/wlzx/info/1044/2377.htm" target="_blank">
+        <div class="card-emoji">🔧</div>
+        <div class="card-info">
+          <div class="card-label">网络报修</div>
+          <div class="card-domain">portal.smu.edu.cn/wlzx</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/bwc/" target="_blank">
+        <div class="card-emoji">🛡️</div>
+        <div class="card-info">
+          <div class="card-label">保卫处</div>
+          <div class="card-domain">portal.smu.edu.cn/bwc</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/zbcg/" target="_blank">
+        <div class="card-emoji">📦</div>
+        <div class="card-info">
+          <div class="card-label">招标采购中心</div>
+          <div class="card-domain">portal.smu.edu.cn/zbcg</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/das/" target="_blank">
+        <div class="card-emoji">🗄️</div>
+        <div class="card-info">
+          <div class="card-label">档案馆</div>
+          <div class="card-domain">portal.smu.edu.cn/das</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/xyh/" target="_blank">
+        <div class="card-emoji">🤝</div>
+        <div class="card-info">
+          <div class="card-label">校友办公室</div>
+          <div class="card-domain">portal.smu.edu.cn/xyh</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/gyzc/" target="_blank">
+        <div class="card-emoji">🏢</div>
+        <div class="card-info">
+          <div class="card-label">国有资产管理处</div>
+          <div class="card-domain">portal.smu.edu.cn/gyzc</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+      <a class="card" href="http://portal.smu.edu.cn/sdgwh/" target="_blank">
+        <div class="card-emoji">🏘️</div>
+        <div class="card-info">
+          <div class="card-label">顺德校区管委会</div>
+          <div class="card-domain">portal.smu.edu.cn/sdgwh</div>
+        </div>
+        <span class="card-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  南方医科大学 · Southern Medical University &nbsp;|&nbsp;
+  广州校区：白云区沙太南路 1023-1063 号 &nbsp;|&nbsp;
+  顺德校区：佛山市顺德区容桂街道马岗大道 33 号
+</footer>
+
+</body>
+</html>
